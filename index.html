@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDI ISSUE | 의료기기 시사 플랫폼</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #243247;
+}
+header {
+  background: #153b60;
+  color: white;
+  padding: 25px 8%;
+}
+header h1 { margin: 0; letter-spacing: 2px; }
+header p { color: #d4e4f3; }
+nav {
+  background: white;
+  padding: 15px 8%;
+  border-bottom: 1px solid #ddd;
+}
+nav a {
+  color: #315575;
+  text-decoration: none;
+  margin-right: 22px;
+  font-weight: bold;
+}
+main {
+  max-width: 1050px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+.intro {
+  background: #e5eff8;
+  padding: 35px;
+  border-radius: 14px;
+  margin-bottom: 35px;
+}
+.intro h2 { color: #153b60; }
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccd6e2;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 15px;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+.filters button {
+  border: 1px solid #cbd7e3;
+  background: white;
+  padding: 10px 17px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.filters button.active {
+  background: #153b60;
+  color: white;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  border: 1px solid #e1e6ed;
+  border-radius: 12px;
+  padding: 23px;
+}
+.tag {
+  color: #2775a8;
+  font-size: 13px;
+  font-weight: bold;
+}
+.card h3 { color: #153b60; }
+.card p { line-height: 1.7; color: #64748b; }
+.card button {
+  background: #153b60;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+footer {
+  background: #153b60;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>MEDI ISSUE</h1>
+  <p>MEDICAL DEVICE NEWS & INSIGHT</p>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#issues">ISSUES</a>
+  <a href="#about">ABOUT</a>
+</nav>
+
+<main id="home">
+  <section class="intro">
+    <p>MEDICAL TECHNOLOGY ARCHIVE</p>
+    <h2>의료기기의 오늘과 미래</h2>
+    <p>
+      빠르게 발전하는 의료기술과 의료기기 산업의
+      주요 이슈를 살펴보고 기술이 사회에 미치는 영향을 탐구합니다.
+    </p>
+  </section>
+
+  <section id="issues">
+    <h2>의료기기 시사 탐구</h2>
+    <p>관심 있는 기술 분야를 선택해 보세요.</p>
+
+    <input class="search" id="search"
+      placeholder="관심 있는 의료기술을 검색하세요."
+      oninput="filterCards()">
+
+    <div class="filters">
+      <button class="active" onclick="setCategory('전체',this)">전체</button>
+      <button onclick="setCategory('BCI',this)">BCI 기술</button>
+      <button onclick="setCategory('AI',this)">AI 의료기기</button>
+      <button onclick="setCategory('생체신호',this)">생체신호</button>
+    </div>
+
+    <div class="grid" id="cards">
+
+      <article class="card" data-category="BCI">
+        <span class="tag">BCI TECHNOLOGY</span>
+        <h3>뇌-컴퓨터 인터페이스(BCI)</h3>
+        <p>뇌에서 발생하는 신호를 분석하여 컴퓨터와
+        연결하는 기술의 발전과 의료적 활용 가능성을 살펴봅니다.</p>
+        <button onclick="showDetail(this)">내용 살펴보기</button>
+        <p class="detail" hidden>
+        탐구 질문: 의사소통이 어려운 환자에게 BCI 기술은
+        어떤 새로운 의사소통 가능성을 제공할 수 있을까요?
+        </p>
+      </article>
+
+      <article class="card" data-category="AI">
+        <span class="tag">AI MEDICAL DEVICE</span>
+        <h3>인공지능 기반 의료기기</h3>
+        <p>인공지능을 활용한 의료영상 분석과
+        질병 진단 보조 기술의 발전을 탐구합니다.</p>
+        <button onclick="showDetail(this)">내용 살펴보기</button>
+        <p class="detail" hidden>
+        탐구 질문: AI 의료기기의 진단 결과를 의료진이
+        어떻게 검증하고 활용해야 할까요?
+        </p>
+      </article>
+
+      <article class="card" data-category="생체신호">
+        <span class="tag">BIOSIGNAL</span>
+        <h3>생체신호 기반 의료기기</h3>
+        <p>뇌파(EEG)와 근전도(EMG) 등 생체신호를
+        활용한 환자 모니터링 및 보조기술을 살펴봅니다.</p>
+        <button onclick="showDetail(this)">내용 살펴보기</button>
+        <p class="detail" hidden>
+        탐구 질문: 생체신호의 측정과 분석은
+        재활 및 의료 보조기기 개발에 어떻게 활용될까요?
+        </p>
+      </article>
+
+    </div>
+    <p id="empty" hidden>검색 결과가 없습니다.</p>
+  </section>
+
+  <section id="about" style="margin-top:55px">
+    <h2>ABOUT MEDI ISSUE</h2>
+    <p>의료기술의 발전을 이해하고 기술의 사회적 가치와
+    한계를 함께 고민하는 시사 탐구 플랫폼입니다.</p>
+  </section>
+</main>
+
+<footer>
+  MEDI ISSUE | Medical Technology & Society
+</footer>
+
+<script>
+let category = '전체';
+
+function setCategory(value, button) {
+  category = value;
+  document.querySelectorAll('.filters button')
+    .forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+  filterCards();
+}
+
+function filterCards() {
+  const keyword = document.getElementById('search')
+    .value.toLowerCase();
+  let count = 0;
+
+  document.querySelectorAll('.card').forEach(card => {
+    const matchCategory =
+      category === '전체' || card.dataset.category === category;
+    const matchKeyword =
+      card.innerText.toLowerCase().includes(keyword);
+
+    card.style.display =
+      matchCategory && matchKeyword ? 'block' : 'none';
+
+    if (matchCategory && matchKeyword) count++;
+  });
+
+  document.getElementById('empty').hidden = count !== 0;
+}
+
+function showDetail(button) {
+  const detail = button.nextElementSibling;
+  detail.hidden = !detail.hidden;
+  button.textContent =
+    detail.hidden ? '내용 살펴보기' : '내용 접기';
+}
+</script>
+
+</body>
+</html>
